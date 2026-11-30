@@ -69,9 +69,9 @@ Outside, platform-specific professionals can be available on a paid, case-by-cas
 
 ## Proposing a Journal Partnership
 
-##### **The UVM Press journal publishing program reached capacity in 2025. The proposal process described here is for information only.**
+##### **The UVM Press journal publishing program reached capacity in 2025.** *We are not considering new partnership proposals.* **The proposal process described here is for information only.**
 
-Organizations interested in partnering with the UVM Press to publish a new journal or migrate an existing journal must submit a proposal for consideration by the journal evaluation committee.
+Organizations interested in partnering with the UVM Press to publish a new journal or migrate an existing journal must submit a proposal form for consideration by the journal evaluation committee.
 
 Proposals are reviewed on a rolling basis and those that are viable are accepted. The UVM Press then invites the society to formalize the partnership with a Memorandum of Understanding, signed by representatives of the society and of the UVM Press. The signed MOU begins the journal start-up or migration process.
 
