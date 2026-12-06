@@ -2,8 +2,9 @@ import React from "react"
 
 import Layout from "../components/layout"
 import SEO from "../components/seo"
-import {graphql, Link} from "gatsby"
+import { graphql, Link } from "gatsby"
 
+import Slideshow from "../components/slideshow"
 import BookList from "../components/books/bookList"
 import JournalList from "../components/journals/journalList"
 import Tagline from "../components/tagline"
@@ -15,6 +16,17 @@ export const IndexQuery = graphql`
 query {
   home: markdownRemark(frontmatter: { templateKey: { eq: "home-page" } }) {
     frontmatter {
+      slideshowSection {
+        label
+        slides {
+          image
+          alt
+          heading
+          bodyHtml
+          buttonLabel
+          buttonUrl
+        }
+      }
       taglineSection {
         text
         buttonLabel
@@ -41,10 +53,7 @@ query {
     filter: {
       frontmatter: { templateKey: { eq: "book" } }
     },
-    sort: {
-      fields: frontmatter___orderOnPage,
-      order: ASC
-    }
+    sort: { frontmatter: { orderOnPage: ASC } }
   ) {
     edges {
       node {
@@ -66,10 +75,7 @@ query {
     filter: {
       frontmatter: { templateKey: { eq: "journal" } }
     },
-    sort: {
-      fields: frontmatter___orderOnPage,
-      order: ASC
-    }
+    sort: { frontmatter: { orderOnPage: ASC } }
   ) {
     edges {
       node {
@@ -91,10 +97,7 @@ query {
     filter: {
       frontmatter: { templateKey: { eq: "news" } }
     },
-    sort: {
-      fields: frontmatter___date,
-      order: DESC
-    },
+    sort: { frontmatter: { date: DESC } },
     limit: 3
   ) {
     edges {
@@ -116,10 +119,7 @@ query {
     filter: {
       frontmatter: { templateKey: { eq: "conference" } }
     },
-    sort: {
-      fields: frontmatter___date,
-      order: ASC
-    },
+    sort: { frontmatter: { date: ASC } },
     limit: 6
   ) {
     edges {
@@ -140,7 +140,8 @@ query {
 }
 `
 
-const IndexPage = ({data}) => {
+const IndexPage = ({ data }) => {
+  const slideshow = data.home.frontmatter.slideshowSection
   const tagline = data.home.frontmatter.taglineSection
   const firstCallToAction = data.home.frontmatter.firstCallToActionSection
   const secondCallToAction = data.home.frontmatter.secondCallToActionSection
@@ -153,14 +154,28 @@ const IndexPage = ({data}) => {
   return (
     <Layout>
       <SEO title="Home" />
-      <section className="top-tagline">
+      <section className="top-tagline pb-4 pt-4">
         <div className="container d-flex">
           <div className="col-md-12 d-flex justify-content-center">
-            <span className="">Free for readers. Free for authors. Free for collaborators.</span>
+            <span className="lora">Free for readers. Free for authors. Free for collaborators.</span>
           </div>
         </div>
       </section>
-      <section className="books-container container">
+      
+      {slideshow?.slides?.length > 0 && (
+        <div className="container">
+          <Slideshow
+            label={slideshow.label}
+            slides={slideshow.slides.map(slide => ({
+              ...slide,
+              body: slide.bodyHtml,
+            }))}
+          />
+        </div>
+      )}
+      
+      <section className="books-container">
+        <div className="container">
           <BookList books={books} />
           <div className="row mt-4">
             <div className="col-md-12">
@@ -169,8 +184,10 @@ const IndexPage = ({data}) => {
               </p>
             </div>
           </div>
-        </section>
-        <section className="books-container container">
+        </div>
+      </section>
+      <section className="journals-container">
+        <div className="container">
           <JournalList journals={journals} />
           <div className="row mt-4">
             <div className="col-md-12">
@@ -178,6 +195,7 @@ const IndexPage = ({data}) => {
                 <a href="/journals">Browse our journals</a>
               </p>
             </div>
+          </div>
           </div>
         </section>
         <section className="tagline-container">
@@ -195,22 +213,22 @@ const IndexPage = ({data}) => {
         <section className="cta-container">
           <div className="container">
             <div className="row">
-              <div className="cta-1-container col-sm">
+              <div className="cta-item col-12 col-md-4">
                 <CallToAction callToAction={firstCallToAction} />
               </div>
-              <div className="cta-2-container col-sm">
+              <div className="cta-item col-12 col-md-4">
                 <CallToAction callToAction={secondCallToAction} />
               </div>
-              <div className="cta-3-container col-sm">
+              <div className="cta-item col-12 col-md-4">
                 <CallToAction callToAction={thirdCallToAction} />
               </div>
             </div>
           </div>
         </section>        
-        <section className="news-events-container container">
+        <section className="news-events-container container pt-2">
           <div className="row justify-content-around">
-            <div className="news-container col-lg-5">
-              <h2>News</h2>
+            <div className="news-container col-lg-12">
+              <h2 className="text-center section-heading">Latest News</h2>
               <NewsList news={news} />
               <div className="row mt-4">
                 <div className="col-md-12">
@@ -219,18 +237,7 @@ const IndexPage = ({data}) => {
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="events-container col-lg-5">
-              <h2>Conferences and Events</h2>
-              <ConferenceList conferences={conferences} />
-              <div className="row mt-4">
-                <div className="col-md-12">
-                  <p className="text-right">
-                    <Link to="/conferences">Display all conferences</Link>
-                  </p>
-                </div>
-              </div>
-            </div>
+            </div>            
           </div>
         </section>
     </Layout>

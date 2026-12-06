@@ -1,13 +1,6 @@
-// colors and theming
-$theme-colors: (
-  "primary": #00313C,
-  "secondary": #B9C7C2,
-  "muted": #616970
-);
-
-
-@import "../bootstrap/scss/bootstrap";
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+@use "theme" as *;
+@use "../bootstrap/scss/bootstrap" with ($theme-colors: $theme-colors);
+@use "slideshow";
 
 // typography
 @mixin lora {
@@ -29,16 +22,6 @@ $theme-colors: (
 body {
   @include lora;
 }
-
-// colors
-$vermont-brand-color: #154734;
-$vermont-accent-color: #00313C;
-$vermont-light-blue: #64dfeb;
-$vermont-link: #2077B6;
-$vermont-border: #707070;
-$vermont-dark-grey: #333333;
-$vermont-light-grey: #F7F7F7;
-$vermont-black-80: #26292C;
 
 h1,
 h2,
@@ -162,7 +145,6 @@ p a.btn {
 
 // page
 .page-container {
-  padding-top: 2rem;
   padding-bottom: 5rem;
 }
 
@@ -186,54 +168,251 @@ p a.btn {
 // home
 .top-tagline {
   font-size: 1.5rem;
-  padding-bottom: 1rem;
+  color: $vermont-black-80;
 }
 
 .books-container {
+
   padding: 1rem;
+  border-top: 1px solid $vermont-border;
+/*  background: $vermont-light-grey; */
 
   .book-card-list {
-    justify-content: space-evenly;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-around;
+  
+
+  .book-card-container {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 300px;
+
+      @media screen and (max-width: 767px) {
+      flex-basis: 100%;
+      max-width: none;
+    }
+  }
+
+  .card {
+    border: none;
   }
   
-  // home - books
   .book-card {
-    max-width: 540px;
-    background-color: $vermont-light-grey;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
 
-    h3 {
-      font-size: 1.25rem;
-      margin-top: 0;
+    .book-card-image {
+      flex: 0 0 auto;
+      height: 250px;
+      padding: 1rem;
+      border-bottom: 1px solid #e3e6e8;
+      background-color: #fff;
+
+      .card-img-top {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .25));
+      }
     }
 
-    .card-img {
-      border-radius: 0;
-      max-height: 300px;
+    .card-body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.25rem;
+      background-color: $vermont-light-grey;
+    }
+
+    .card-title {
+      margin: 0 0 .25rem;
+      color: $vermont-black-80;
+      font-size: 1.1rem;
+    }
+
+    .card-subtitle {
+      margin: 0 0 1rem;       // existing .card-subtitle styles (roboto, #616970) still apply
+    }
+
+    .card-details-button {
+      width: auto;
+      min-height: 44px;
+      margin-top: auto;       // pins the button to the bottom so all three line up
+    }
+
+    .card-details {
+      border-top: 1px solid $vermont-border;
+
+      summary {
+        @include roboto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        padding: 0.75rem 1.5rem;
+        color: $vermont-link;
+        cursor: pointer;
+        font-weight: 600;
+        list-style: none;
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        &::after {
+          flex: 0 0 auto;
+          margin-left: 1rem;
+          content: "+";
+          font-size: 1.5rem;
+          line-height: 1;
+        }
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      &[open] summary::after {
+        content: "−";
+      }
+
+      
+    }
+
+    // Creates a slide-like reveal without JavaScript.
+    .card-details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 200ms ease-in-out;
+    }
+
+    .card-details[open] .card-details-content {
+      grid-template-rows: 1fr;
+    }
+
+    .card-details-inner {
+      min-height: 0;
+      overflow: hidden;
+      padding: 0 1.5rem;
+    }
+
+    .card-details[open] .card-details-inner {
+      padding-bottom: 1.25rem;
+    }
+
+    .card-subtitle,
+    .card-text {
+      margin: 0;
     }
 
     .card-subtitle {
       @include roboto;
-      font-weight: 400;
-      margin-bottom: .6em;
-    }
-
-    p {
-      max-width: 100%;
+      margin-bottom: 0.75rem;
+      color: #616970;
+      font-size: 0.95rem;
+      font-weight: 600;
     }
 
     .card-text {
-      font-size: .9rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  }
+ }
+}
+.journals-container {
+  padding: 2rem 0;
+
+ .journal-card-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+
+    @media screen and (max-width: 767px) {
+      grid-template-columns: 1fr;
     }
 
-    .cover-only-img {
-      min-width: 200px;
+    .journal-card-container {
+    display: flex;
+    max-width: none;   // overrides the 300px cap from the shared rule
+  }
+
+  .journal-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+
+    .journal-card-image {
+      flex: 0 0 auto;
+      background: $vermont-light-grey;
+
+      .card-img-top {
+        width: 100%;
+        height: 240px;
+        object-fit: contain;
+        object-position: center;
+      }
     }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      padding: 1.25rem;
+      background: #fff;
+    }
+
+    .card-title {
+      margin: 0 0 .75rem;
+      font-size: 1.10rem;
+    }
+
+    .card-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+
+    .btn { align-self: flex-start; }  // button pinned to the bottom via mt-auto
+  }
+ }
+}
+
+.section-heading {
+  margin-bottom: 2rem;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 60px;            // short accent, not full-width
+    height: 5px;
+    margin: 0.75rem auto 0; // space above; auto centers it under the text
+    border-radius: 3px;
+    background-color: $vermont-yellow;
   }
 }
 
-.books-container:nth-child(2) {
-  padding-top: 1rem;
-}
 
 // home - tagline and catalog container
 .tagline-container {
@@ -284,32 +463,156 @@ p a.btn {
 
 // Home page call to action buttons and containers
 .cta-container {
-  padding: 1.5rem 0;
+  padding: 3rem 0;
   border-bottom: 1px solid rgba(0,0,0,.125);
-  background-color: $vermont-accent-color;
-  color: #fff;
 
-  .author-container, .newsletter-container, .library-container {
-    margin: 15px 0;
+  .row { row-gap: 1.5rem; }   // vertical spacing on mobile; Bootstrap gutters handle desktop
+
+  .cta-item {
+    display: flex;
+    min-width: 0;
+
+    &:nth-child(1) .call-to-action { background-color: $vermont-accent-color; }
+    &:nth-child(2) .call-to-action { background-color: $vermont-brand-color; }
+    &:nth-child(3) .call-to-action { background-color: $vermont-deep-blue; }
   }
 
-}
+  .call-to-action {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    color: #fff;
+    text-align: left;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  }
 
+  .call-to-action-description {
+    margin-bottom: 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .btn {
+    max-width: 100%;
+    min-height: 44px;
+    margin-top: auto;          // keeps buttons aligned across the three cards
+    overflow-wrap: anywhere;
+    align-content: center;
+  }
+
+  @media screen and (min-width: 768px) {
+    .call-to-action { height: 100%; }
+  }
+
+  @media screen and (max-width: 767px) {
+    .call-to-action { padding: 1.25rem; }
+  }
+}
 
 .news-events-container {
-  padding-top: 3rem;
+  padding-top: 1rem;
   padding-bottom: 3rem;
-  h2 {
-    margin-bottom: 1rem;
+}
+
+.news-container {
+  .blog-card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+
+    .blog-card-container {
+      display: flex;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .blog-card-container .card {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
   }
 }
 
-.blog-card-container a, .blog-card-container .card {
-  background-color: $vermont-light-grey;
+.news-page .blog-card-container {
+  padding-bottom: 2rem;
+}
+
+@media screen and (max-width: 767px) {
+  .news-container .blog-card-list .blog-card-container {
+    flex-basis: 100%;
+  }
+}
+
+.blog-card-container {
+  .card {
+    overflow: hidden;                      // clips header to the rounded corners
+    border: 1px solid #d5dadd;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+    transition: box-shadow .15s ease-in-out, border-color .15s ease-in-out;
+
+    &:hover,
+    &:focus-within {
+      border-color: $vermont-brand-color;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    }
+
+    &:hover .card-title a { text-decoration: underline; }
+  }
+
+  .card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid $vermont-border;
+    background-color: $vermont-light-grey;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.25rem;
+
+    a {
+      color: $vermont-dark-grey;
+      text-decoration: none;
+
+      &::after {                           // stretched link: whole card is clickable
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+
+      &:focus { outline: initial; }
+    }
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    background-color: #fff;
+  }
+
+  .card-text {
+    margin-bottom: 1rem;
+    color: $vermont-black-80;
+    line-height: 1.6;
+  }
 
   .published {
     @include roboto;
+    margin: auto 0 0;                      // pins date to the bottom so cards align
+    padding-top: .75rem;
+    border-top: 1px solid #e3e6e8;
   }
+
+  .card-image { max-height: 300px; overflow: hidden; }
 }
 
 
@@ -348,38 +651,7 @@ p a.btn {
     }
 }
 
-.blog-card-container {
 
-  a:hover {
-    text-decoration: none;
-  }
-
-  .card:hover {
-    border: 1px solid $vermont-brand-color;
-  }
-
-  .card-image {
-    max-height: 300px;
-    overflow: hidden;
-  }
-
-  .card-body {
-    position: relative;
-
-    a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      right: 0;
-      bottom: 0;
-    }
-
-    a:focus {
-      outline: initial;
-    }
-  }
-}
 
 .event-card-list {
   ul a {
@@ -491,6 +763,94 @@ p a.btn {
   .card-img {
     width: auto;
   }
+}
+
+.card-modal-backdrop {
+  position: fixed;
+  z-index: 1050;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.card-modal {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 760px);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background-color: $vermont-light-grey;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 1.25fr);
+  }
+}
+
+.card-modal-close {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid $vermont-border;
+  border-radius: 0;
+  background-color: #fff;
+  color: $vermont-black-80;
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+
+  &:hover {
+    background-color: $vermont-brand-color;
+    color: #fff;
+  }
+}
+
+.card-modal-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 2rem;
+  background-color: #fff;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+  }
+}
+
+.card-modal-content {
+  padding: 3.75rem 1.5rem 1.5rem;
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.75rem;
+  }
+}
+
+.card-modal-author {
+  @include roboto;
+  margin-bottom: 1rem;
+  color: #616970;
+  font-weight: 600;
+}
+
+.card-modal-description {
+  line-height: 1.6;
 }
 
 

@@ -1,24 +1,21 @@
-import React from "react"
-import {Link} from "gatsby"
+import React, { useId } from "react"
+import { Link } from "gatsby"
 
-const CallToAction = ({callToAction}) => {
+const CallToAction = ({ callToAction }) => {
+  const { buttonLabel, buttonUrl, description } = callToAction
+  const descriptionId = useId()
+  const linkProps = { className: "btn btn-secondary", "aria-describedby": descriptionId }
+
   return (
-    <div className="container">
-      <div className="row"> 
-        <div className="col-md-6">
-          <p>{callToAction.description}</p>
-        </div>
-        <div className="col-md-6 text-center">
-          {
-            callToAction.buttonUrl.startsWith("/")
-            ? <Link className="btn btn-secondary" to={callToAction.buttonUrl}>{callToAction.buttonLabel}</Link>
-            : <a className="btn btn-secondary" href={callToAction.buttonUrl}>{callToAction.buttonLabel}</a>
-          }
-        </div>
-      </div>
+    <div className="call-to-action">
+      <p id={descriptionId} className="call-to-action-description">{description}</p>
+      {buttonUrl?.startsWith("/") ? (
+        <Link {...linkProps} to={buttonUrl}>{buttonLabel}</Link>
+      ) : (
+        <a {...linkProps} href={buttonUrl}>{buttonLabel}</a>
+      )}
     </div>
   )
 }
-
 
 export default CallToAction
